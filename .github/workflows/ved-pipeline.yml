@@ -30,8 +30,12 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
+      contents: read
       pages: write
       id-token: write
+
+    environment:
+      name: github-pages
 
     steps:
       - name: Checkout Code
