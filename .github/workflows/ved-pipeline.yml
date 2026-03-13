@@ -1,34 +1,53 @@
-name: Ved CI/CD Pipeline
+name: VED CI/CD Pipeline
 
 on:
- push:
-  branches:
-   - main
+  push:
+    branches:
+      - main
 
 jobs:
 
- build:
-  runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-  steps:
-   - name: Checkout Code
-     uses: actions/checkout@v4
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-   - name: Build Step
-     run: echo "Build Successful"
+      - name: Build Step
+        run: echo "Build Successful"
 
- report-build-status:
-  needs: build
-  runs-on: ubuntu-latest
+  report-of-build:
+    needs: build
+    runs-on: ubuntu-latest
 
-  steps:
-   - name: Build Report
-     run: echo "Build Report Created"
+    steps:
+      - name: Build Report
+        run: echo "Build Completed Successfully"
 
- deploy:
-  needs: report-build-status
-  runs-on: ubuntu-latest
+  deploy:
+    needs: report-of-build
+    runs-on: ubuntu-latest
 
-  steps:
-   - name: Deploy Step
-     run: echo "Deploy Successful"
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to Pages
+        uses: actions/deploy-pages@v4
